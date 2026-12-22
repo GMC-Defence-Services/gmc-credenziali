@@ -29,7 +29,7 @@ const revealedIds = new Set();
 
 const $ = (id) => document.getElementById(id);
 const esc = (s = "") => String(s)
-  .replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 setPersistence(auth, browserSessionPersistence);
 
