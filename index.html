@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMC Defence — Credenziali Ufficio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img src="./assets/gmc_standard_dark.png" alt="GMC Defence" class="logo" />
+      <a href="https://gmc-defence-services.github.io/gmc-hub/" class="btn-back">← GMC Hub</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <section id="login-view" class="card login-card">
+      <h1>Credenziali Ufficio GMC</h1>
+      <p class="subtitle">Accesso riservato ai supervisori autorizzati. La sessione decade alla chiusura della scheda.</p>
+      <form id="login-form">
+        <label>Email supervisore
+          <input type="email" id="login-email" placeholder="operativo@gmcdefence.net" required autocomplete="username" />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn-primary">Accedi</button>
+        <p id="login-error" class="error-msg"></p>
+      </form>
+    </section>
+
+    <!-- APP -->
+    <section id="app-view" class="hidden">
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Cerca servizio, username, ambito o ID..." />
+        <div class="toolbar-actions">
+          <button id="btn-new" class="btn-primary">+ Nuovo</button>
+          <label class="btn-secondary file-label">
+            Importa JSON
+            <input type="file" id="import-json" accept="application/json" hidden />
+          </label>
+          <button id="btn-logout" class="btn-secondary">Esci</button>
+        </div>
+      </div>
+
+      <div id="category-pills" class="pills"></div>
+      <div id="status-bar" class="status-bar"></div>
+      <div id="cards-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- MODALE CRUD -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal card">
+      <h2 id="modal-title">Nuova Credenziale</h2>
+      <form id="cred-form">
+        <input type="hidden" id="f-id-orig" />
+        <div class="form-grid">
+          <label>ID <input type="text" id="f-id" placeholder="CRED-050" required /></label>
+          <label>Categoria
+            <select id="f-category" required>
+              <option>Email / PEC</option>
+              <option>Account Google</option>
+              <option>Software / Gestionali</option>
+              <option>Portali Web / Clienti</option>
+              <option>HR / Recruitment</option>
+              <option>Fornitori / Flotta / GPS</option>
+              <option>Rete / Dispositivi</option>
+            </select>
+          </label>
+          <label>Servizio / Nome <input type="text" id="f-name" required /></label>
+          <label>Ambito / Dispositivo <input type="text" id="f-scope" /></label>
+          <label class="full">URL / Link Accesso <input type="url" id="f-url" placeholder="https://..." /></label>
+          <label>Username / Email <input type="text" id="f-username" /></label>
+          <label>Password <input type="text" id="f-password" /></label>
+          <label>2FA / Note Accesso <input type="text" id="f-twofa" /></label>
+          <label>Stato
+            <select id="f-status">
+              <option>ATTIVO</option>
+              <option>IN SCADENZA</option>
+              <option>SOSPESO</option>
+              <option>DISMESSO</option>
+            </select>
+          </label>
+          <label>Ultimo Agg. <input type="date" id="f-updated" /></label>
+          <label class="full">Note Operative <textarea id="f-notes" rows="2"></textarea></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel" class="btn-secondary">Annulla</button>
+          <button type="submit" class="btn-primary">Salva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">GMC Defence Services S.R.L. · Uso Riservato Supervisori</footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

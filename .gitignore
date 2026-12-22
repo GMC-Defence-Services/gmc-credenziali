@@ -1,0 +1,5 @@
+*.xlsx
+*.xls
+*.json
+serviceAccountKey*.json
+.DS_Store
